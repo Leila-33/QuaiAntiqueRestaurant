@@ -27,13 +27,16 @@
                         <a class="nav-link" href="/galerie">Galerie</a>
                       </li>
                       <li class="nav-item">
-                        <a class="nav-link" href="#">La carte</a>
+                        <a class="nav-link" href="/carte">La carte</a>
                       </li>
-                      <li class="nav-item">
-                        <a class="nav-link" href="/allResa">Les réservations</a>
+                      <li class="nav-item" data-show="client">
+                        <a class="nav-link" href="/allResa">Mes réservations</a>
                       </li>
-                      <li class="nav-item">
+                      <li class="nav-item" data-show="client">
                         <a class="nav-link" href="/account">Mon compte</a>
+                      </li>
+                      <li class="nav-item" data-show="admin">
+                        <a class="nav-link" href="/restaurant">Espace admin</a>
                       </li>
                       <li class="nav-item" data-show="disconnected">
                         <a class="nav-link" href="/signin">Connexion</a>
@@ -56,7 +59,7 @@
             <div class="row">
                 <div class="col-12 col-lg-4">
                     <h3 class="text-primary">Nos horaires</h3>
-                    <p>Du mardi au dimanche  12:00-14:00  18:00-23:00</p>
+                    <div id="footer-hours" ></div>
                 </div>
                 <div class="col-6 col-lg-4">
                     <p>Quai Antique <br/>
@@ -70,6 +73,21 @@
                 </div>
             </div>
        </footer>
+              <div class="toast-container position-fixed top-0 end-0 mt-5" >
+  <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+    <div class="toast-body" id="toastMessage">
+    </div>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+  </div>
+</div>
+    </div>
+       <div id="loader" class="d-none position-fixed w-100 h-100 top-0 start-0 d-flex justify-content-center align-items-center">
+  <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+  </div>
+  </div>
        <script src="js/script.js"></script>
     <script type="module" src="Router/Router.js"></script>
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

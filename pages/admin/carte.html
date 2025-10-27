@@ -1,0 +1,187 @@
+<body class="sb-nav-fixed">
+<nav class="navbar navbar-light bg-light px-3">
+<button class="btn btn-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar" aria-controls="offcanvasSidebar">
+ <i class="bi bi-list"></i>
+</button>
+</nav>
+
+
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav" class="">
+            <nav class="sb-sidenav accordion sb-sidenav-light" id="sidenavAccordion">
+                <div class="sb-sidenav-menu d-flex flex-column vh-100">
+                    <div class="nav">
+                        <a class="nav-link" href="/allResaA">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Réservations
+                        </a>
+                        <a class="nav-link" href="/carteA">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Modifier la carte
+                        </a>
+                        <a class="nav-link" href="/menu">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Modifier le menu
+                        </a>
+                        </a>
+                        <a class="nav-link" href="/restaurant">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Modifier les paramètres du restaurant
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small" id="adminName">Logged in as:</div>
+                </div>
+            </nav>
+        </div>
+
+
+<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="offcanvasSidebar" aria-labelledby="offcanvasSidebarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasSidebarLabel">Menu</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="sb-sidenav-menu">
+        <div class="nav flex-column">
+        <a class="nav-link" href="/allResaA"> Réservations </a>
+        <a class="nav-link" href="/carteA"> Modifier la carte</a>
+        <a class="nav-link" href="/menu"> Modifier le menu</a>
+        <a class="nav-link" href="/restaurant"> Modifier les paramètres du restaurant </a>
+
+  </div>
+</div>
+  </div>
+  </div>
+
+                        <div id="layoutSidenav_content">
+            <div class="container-fluid px-4">
+<div class="hero-scene text-center text-white">
+    <div class="hero-scene-content">
+        <h1>Carte du restaurant</h1>
+    </div>
+</div>
+<div class="text-center mb-3">
+        <button type="button" class="btn btn-primary" id="btnAjouterCategory" data-bs-toggle="modal" data-bs-target="#EditionCategoryModal">Ajouter une catégorie</button>       
+    </div>  
+<div class="container" id="categoriesContainer">  
+</div>
+
+<!-- Modal edition -->
+<div class="modal fade" id="EditionCategoryModal" tabindex="-1" aria-labelledby="EditionCategoryModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="EditionPhotoModalLabel">Ajouter une catégorie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form id="categoryForm">
+                <div class="mb-3">
+                  <label for="NameCategoryInput" class="form-label">Titre</label>
+                  <input type="text" class="form-control" id="NameCategoryInput" placeholder="Nom de la catégorie" name="Titre"> 
+                       <div class="invalid-feedback">
+                        Le titre est requis.
+                    </div>  
+                </div>
+                <div class="text-center">
+                    <button type="button" class="btn btn-primary" id="btnEnregistrerCategory">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="EditionPlatModal" tabindex="-1" aria-labelledby="EditionPlatModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Enregistrer un plat</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form id="platForm">
+                <div class="mb-3">
+                  <label for="titrePlatInput" class="form-label">Titre</label>
+                  <input type="text" class="form-control" id="titrePlatInput" placeholder="Nom du plat" name="Titre"> 
+                       <div class="invalid-feedback">
+                        Le titre est requis.
+                    </div>  
+                </div>
+                <div class="mb-3">
+                        <label for="descriptionPlatInput" class="form-label">Description</label>
+                            <textarea class="form-control" id="descriptionPlatInput" min="1" name="Description" maxlength="255"></textarea>
+                       <div class="invalid-feedback">
+                        La description est requise.
+                    </div>  
+                </div>
+                                <div class="mb-3">
+                                <label for="prixPlatInput" class="form-label">Prix</label>
+                  <input type="number" class="form-control" id="prixPlatInput" name="Prix"> 
+                       <div class="invalid-feedback" id="NbFeedback">
+                        Le prix est requis.
+                    </div>  
+                </div>
+             <div class="mb-3">
+                <label for="selectCategory" class="form-label">Catégorie</label>
+                <select id="selectCategory" class="form-select mb-3" name="selectCategory" multiple></select>
+                <div class="invalid-feedback">
+                        La catégorie est obligatoire.
+                    </div> 
+                </div>
+                <div class="text-center">
+                    <button type="button" class="btn btn-primary" id="btnEnregistrerPlat">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- Modal supression -->
+<div class="modal fade" id="DeleteCategoryModal" tabindex="-1" aria-labelledby="DeleteCategoryModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Supprimer la catégorie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form>
+                <div class="mb-3">
+                  <p>Voulez-vous vraiment supprimer <strong><span class="modal-title"></span></strong> ?</p>
+                </div>
+                <div class="text-center">
+                    <button type="button" class="btn btn-danger" id="btnDeleteCategory">Supprimer</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+      <!-- Modal supression -->
+<div class="modal fade" id="deletePlatModal" tabindex="-1" aria-labelledby="deletePlatModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5">Supprimer le plat</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form>
+                <div class="mb-3">
+                  <p>Voulez-vous vraiment supprimer <strong><span class="modal-title"></span></strong> ?</p>
+                </div>
+                <div class="text-center">
+                    <button type="button" class="btn btn-danger" id="btnDeletePlat">Supprimer</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>

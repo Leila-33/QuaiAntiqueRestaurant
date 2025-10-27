@@ -1,121 +1,52 @@
 //Implémenter le JS de ma page
-
-const inputNom = document.getElementById("NomInput");
-const inputPreNom = document.getElementById("PrenomInput");
-const inputMail = document.getElementById("EmailInput");
-const inputPassword = document.getElementById("PasswordInput");
-const inputValidationPassword = document.getElementById("ValidatePasswordInput");
+inputNom = document.getElementById("NomInput");
+inputPrenom = document.getElementById("PrenomInput");
+inputEmail = document.getElementById("EmailInput");
+window.AppData.emailFeedback = document.getElementById("emailFeedback");
+inputPassword = document.getElementById("PasswordInput");
+window.AppData.passwordFeedback = document.getElementById("passwordFeedback");
+inputValidationPassword = document.getElementById("ValidatePasswordInput");
+window.AppData.passwordConfirmationFeedback = document.getElementById("passwordConfirmationFeedback");
 const btnValidation = document.getElementById("btn-validation-inscription");
 const formInscription = document.getElementById("formulaireInscription");
 
-inputNom.addEventListener("keyup", validateForm); 
-inputPreNom.addEventListener("keyup", validateForm);
-inputMail.addEventListener("keyup", validateForm);
-inputPassword.addEventListener("keyup", validateForm);
-inputValidationPassword.addEventListener("keyup", validateForm);
-btnValidation.addEventListener("click", InscriptionUtilisateur);
+
 
 //Function permettant de valider tout le formulaire
 function validateForm(){
-    const nomOk = validateRequired(inputNom);
-    const prenomOk = validateRequired(inputPreNom);
-    const mailOk = validateMail(inputMail);
-    const passwordOk = validatePassword(inputPassword);
-    const passwordConfirmOk = validateConfirmationPassword(inputPassword,inputValidationPassword)
-
-    if (nomOk && prenomOk && mailOk && passwordOk && passwordConfirmOk){
-        btnValidation.disabled=false;
-    }
-    else{
-        btnValidation.disabled=true;
-    }
+    const nomOk = window.AppData.validateRequired(inputNom);
+    const prenomOk = window.AppData.validateRequired(inputPrenom);
+    const mailOk = window.AppData.validateMail(inputEmail);
+    const passwordOk = window.AppData.validatePassword(inputPassword);
+    const passwordConfirmOk = window.AppData.validateConfirmationPassword(inputPassword, inputValidationPassword)
+    btnValidation.disabled=!(nomOk && prenomOk && mailOk && passwordOk && passwordConfirmOk);
 }
 
-function validateRequired(input){
-    if(input.value != ''){
-        input.classList.add("is-valid");
-        input.classList.remove("is-invalid"); 
-        return true;
-    }
-    else{
-        input.classList.remove("is-valid");
-        input.classList.add("is-invalid");
-        return false;
-    }
-}
-function validateMail(input){
-    //Définir mon regex
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const mailUser = input.value;
-    if(mailUser.match(emailRegex)){
-        input.classList.add("is-valid");
-        input.classList.remove("is-invalid"); 
-        return true;
-    }
-    else{
-        input.classList.remove("is-valid");
-        input.classList.add("is-invalid");
-        return false;
-    }
-}
-function validatePassword(input){
-    //Définir mon regex
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_])[A-Za-z\d\W_]{8,}$/;
-    const passwordUser = input.value;
-    if(passwordUser.match(passwordRegex)){
-        input.classList.add("is-valid");
-        input.classList.remove("is-invalid"); 
-        return true;
-    }
-    else{
-        input.classList.remove("is-valid");
-        input.classList.add("is-invalid");
-        return false;
-    }
-}
-function validateConfirmationPassword(inputPwd, inputConfirmPwd){
-    if(inputPwd.value == inputConfirmPwd.value){
-        inputConfirmPwd.classList.add("is-valid");
-        inputConfirmPwd.classList.remove("is-invalid");
-        return true;
-    }
-    else{
-        inputConfirmPwd.classList.add("is-invalid");
-        inputConfirmPwd.classList.remove("is-valid");
-        return false;
-    }
-}
-function InscrireUtilisateur(){
-    let dataForm = new formData(formInscription);
-    let name
-    let myHeaders = new Headers();
-    myHeaders.append("Content-Type", "application/json");
-    
-    let raw = JSON.stringify({
-      "firstName": dataForm.get("Nom")
+
+
+[inputNom, inputPrenom,  inputEmail, inputPassword, inputValidationPassword].forEach(input => {
+  input.addEventListener("input", () => validateForm());
+});
+btnValidation.addEventListener("click", async () => await window.AppData.withLoader(() => InscrireUtilisateur()));
+btnValidation.disabled = true;
+
+// Fonction permettant d'inscrire un utilisateur
+async function InscrireUtilisateur() {
+  let dataForm = new FormData(formInscription);
+  let body = {
+      "firstName": dataForm.get("Nom"),
       "lastName":  dataForm.get("Prenom"),
-      "email":  dataForm.get("Email")
+      "email":  dataForm.get("Email"),
       "password":  dataForm.get("mdp")
-    });
-    
-    let requestOptions = {
-      method: 'POST',
-      headers: myHeaders,
-      body: raw,
-      redirect: 'follow'
-    };
-    
-    fetch(apiUrl+"registration", requestOptions)
-      .then(response =>{
-        if(response.ok){
-        return response.json();}
-
-      }else{
-        alert("Erreur lors de l'inscription")
-      }
-      .then(result =>
-        alert("Bravo"+dataForm.get("Prenom")+", vous êtes maintenant inscrit, vous pouvez vous connecter.")
-        document.location.href="/signin"
-        )
-      .catch(error => console.log('error', error));
+  };
+  const result = await window.AppData.apiFetch("registration", "POST", body, false);
+  if (!result.ok) {
+    console.error(`Erreur lors de l'inscription: ${result.message.toLowerCase()}`);
+    window.AppData.showToast(`Erreur lors de l'inscription: ${result.message.toLowerCase()}`, "danger");
+    return null;
+  }
+  window.AppData.showToast(`Bravo ${dataForm.get("Prenom")}, vous êtes maintenant inscrit, vous pouvez vous connecter.`, "success");
+  setTimeout(() => { document.location.href = "/signin"; }, 1500);
 }
+
+

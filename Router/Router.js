@@ -32,13 +32,13 @@ const LoadContentPage = async () => {
 
   if (allRolesArray.length>0){
     if(allRolesArray.includes("disconnected")){
-      if(isConnected()){
+      if(window.AppData.isConnected()){
         window.location.replace("/");
       
     }
   }
 else {
-  const roleUser = getRole();
+  const roleUser = window.AppData.getRole();
   if(!allRolesArray.includes(roleUser)){
     window.location.replace("/");
   }
@@ -63,7 +63,7 @@ else {
   // Changement du titre de la page
   document.title = actualRoute.title + " - " + websiteName;
 //Afficher et masquer les éléments en fonction du rôle
-  showAndHideElementsForRoles();
+window.AppData.showAndHideElementsForRoles();
 };
   
 // Fonction pour gérer les événements de routage (clic sur les liens)

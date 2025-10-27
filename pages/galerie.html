@@ -8,73 +8,12 @@
 
 <div class="container">
     <div class="text-center">
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-show="admin">Ajouter une photo</button>       
+        <button type="button" class="btn btn-primary" id="btnAjouter" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal" data-id="0" data-show="admin">Ajouter une photo</button>       
     </div>
-<div class="row row-cols-2 row-cols-lg-3">
-    <div class="col p-3">
-        <div class="image-card text-white">
-            <img src="../images/food.jpg" class="rounded w-100" alt="Titre"/>
-            <p class="titre-image">Titre</p>
-            <div class="action-image-buttons" data-show="admin">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>  
-    <div class="col p-3">
-        <div class="image-card text-white">
-            <img src="../images/food.jpg" class="rounded w-100" alt="Titre"/>
-            <p class="titre-image">Titre</p>
-            <div class="action-image-buttons" data-show="admin">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
-    <div class="col p-3">
-        <div class="image-card text-white">
-            <img src="../images/food.jpg" class="rounded w-100" alt="Titre"/>
-            <p class="titre-image">Titre</p>
-            <div class="action-image-buttons" data-show="admin">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
-    <div class="col p-3">
-        <div class="image-card text-white">
-            <img src="../images/food.jpg" class="rounded w-100" alt="Titre"/>
-            <p class="titre-image">Titre</p>
-            <div class="action-image-buttons" data-show="admin">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
-    <div class="col p-3">
-        <div class="image-card text-white">
-            <img src="../images/food.jpg" class="rounded w-100" alt="Titre"/>
-            <p class="titre-image">Titre</p>
-            <div class="action-image-buttons" data-show="admin">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
-    <div class="col p-3">
-        <div class="image-card text-white">
-            <img src="../images/food.jpg" class="rounded w-100" alt="Titre"/>
-            <p class="titre-image">Titre</p>
-            <div class="action-image-buttons" data-show="admin">
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#EditionPhotoModal"><i class="bi bi-pencil-square"></i></button>
-                <button type="button" class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#DeletePhotoModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div> 
-
+<div class="row row-cols-2 row-cols-lg-3" id="allImages">
 </div>
 <div class="text-center">
-    <a href="#" class="btn btn-primary">Réserver</a>
+    <a href="#" class="btn btn-primary mb-3">Réserver</a>
 </div>
 </div> 
 <!-- Modal edition -->
@@ -86,17 +25,22 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form>
+            <form id="photoForm">
                 <div class="mb-3">
                   <label for="NamePhotoInput" class="form-label">Titre</label>
                   <input type="text" class="form-control" id="NamePhotoInput" placeholder="Lasagnes à la bolognese" name="Titre"> 
+                       <div class="invalid-feedback">
+                        Le titre est requis.
+                    </div>  
                 </div>
                 <div class="mb-3">
                   <label for="ImageInput" class="form-label">Image</label>
                   <input type="file" class="form-control" id="ImageInput"  name="Image">
+                    <div class="invalid-feedback" id="photoFeedback">
+                    </div>                
                 </div>
                 <div class="text-center">
-                    <button type="button" class="btn btn-primary">Enregistrer</button>
+                    <button type="button" class="btn btn-primary" id="btnEnregistrer">Enregistrer</button>
                 </div>
             </form>
         </div>
@@ -108,17 +52,17 @@
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="DeletehotoModalLabel">Êtes-vous sûr de vouloir supprimer cette photo ? Photo</h2>
+          <h2 class="modal-title fs-5" id="DeletehotoModalLabel">Supprimer la photo</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
             <form>
                 <div class="mb-3">
-                  <p>Titre</p>
-                  <img src="../images/food.jpg" class="rounded w-100"/>
+                  <p>Voulez-vous vraiment supprimer <strong><span class="modal-title"></span></strong> ?</p>
+                  <img src="" alt="Aperçu de la photo" class="img-fluid rounded mb-3 w-100"/>
                 </div>
                 <div class="text-center">
-                    <button type="button" class="btn btn-danger">Supprimer</button>
+                    <button type="button" class="btn btn-danger" id="btnSupprimer">Supprimer</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
 
                 </div>
